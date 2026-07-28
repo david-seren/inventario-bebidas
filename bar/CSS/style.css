@@ -1,0 +1,133 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+#contenedor-bebidas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(216px, 1fr));
+    gap: 15px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.tarjeta-bebida {
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 15px;
+    min-height: 180px;
+}   
+
+
+
+.tarjeta-bebida h2 {
+    font-size: 1.2rem;
+    color: #222;
+}
+
+.stock {
+    font-size: 0.85rem;
+    color: #777;
+    align-self: end;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.botones button {
+    flex: 1;
+    min-height: 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-sumar {
+    background-color: #2e9e44;
+}
+
+.btn-sumar:active {
+    background-color: #237535;
+}
+
+.btn-restar {
+    background-color: #c0392b;
+}
+
+.btn-restar:active {
+    background-color: #922b21;
+}
+
+.btn-formato {
+    background-color: #c59d1a;
+    padding: 0.3rem;
+}
+
+.btn-corregir {
+    background-color: #a8a8a8;
+    padding: 0 .5rem;
+    margin: .4rem;
+    width: 44px;
+
+}
+
+
+/* STYLO REPOSICION PGINA REPOSICION STOCK */
+
+#form-reposicion {
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    gap: 1rem;
+}
+
+#form-reposicion> button , #form-reposicion> input, #form-reposicion> select {
+    padding: .4rem 0;
+}
+
+.enlace {
+    
+    background-color: #ccc;
+    border-radius: 14px;
+    border: solid 1px   #222;
+    max-width: 270px;
+    text-align: center;
+
+    padding: 1rem;
+    margin: 2.5rem auto 0;
+}
+
+.enlace a{
+    color: #111111;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+}
+
