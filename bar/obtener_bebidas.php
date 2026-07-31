@@ -4,7 +4,7 @@ header('Content-Type: application/json');
 require_once __DIR__ . '/../config_DATABASE/conexion.php';
 
 try {
-    $stmt = $pdo->query("SELECT id, nombre, stock_actual FROM bebidas WHERE activo = 1 ORDER BY nombre");
+    $stmt = $pdo->query("SELECT id, nombre, precio_compra FROM bebidas WHERE activo = 1 ORDER BY nombre");
     $bebidas = $stmt->fetchAll();
 
     echo json_encode(['exito' => true, 'bebidas' => $bebidas]);

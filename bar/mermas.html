@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Merma</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <h1>Registrar merma / consumo interno</h1>
+
+    <form id="form-merma" class="form">
+        <label for="select-bebida">Bebida</label>
+        <select id="select-bebida" required></select>
+
+        <label for="input-cantidad">Cantidad</label>
+        <input type="number" id="input-cantidad" min="1" value="1" required>
+
+        <label for="select-motivo">Motivo</label>
+        <select id="select-motivo" required>
+            <option value="">-- Selecciona un motivo --</option>
+            <option value="Rotura">Rotura</option>
+            <option value="Caducidad">Caducidad</option>
+            <option value="Consumo del personal">Consumo del personal</option>
+            <option value="Otro">Otro</option>
+        </select>
+
+        <div id="contenedor-otro" style="display:none;">
+            <label for="textarea-otro">Especifica el motivo</label>
+            <textarea id="textarea-otro"></textarea>
+        </div>
+
+        <button type="submit">Registrar merma</button>
+    </form>
+
+    <p class="mns-actualizado" id="mensaje-resultado"></p>
+
+    <div class="footer-btn">
+        <div class="enlace">
+            <a href="index.html">Registro de consumo</a>
+
+        </div>
+        <div class="enlace">
+            <a href="reposicion-stock.html">Registro de stock</a>
+        </div>                
+    </div>
+
+
+    <script src="JS/mermas.js"></script>
+</body>
+</html>

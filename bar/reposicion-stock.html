@@ -11,20 +11,29 @@
 
     <h1>Registrar entrada de proveedor</h1>
 
-    <form id="form-reposicion">
+    <form id="form-reposicion" class="form">
         <label for="select-bebida">Bebida</label>
         <select id="select-bebida" required></select>
 
         <label for="input-cantidad">Cantidad recibida</label>
         <input type="number" id="input-cantidad" min="1" required>
 
+        <label for="input-precio">Precio de compra (por unidad)</label>
+        <input type="number" id="input-precio" step="0.01" min="0" required>
+
         <button type="submit">Registrar entrada</button>
     </form>
 
-    <p id="mensaje-resultado"></p>
+    <p class="mns-actualizado" id="mensaje-resultado"></p>
 
-    <div class="enlace">
-        <a href="index.html">Volver al registro de consumo</a>
+    <div class="footer-btn">
+        <div class="enlace">
+            <a href="index.html">Registro de consumo</a>
+
+        </div>
+        <div class="enlace">
+            <a href="mermas.html">Registro de merma</a>
+        </div>                
     </div>        
     <script src="JS/reposicion.js"></script>
 </body>

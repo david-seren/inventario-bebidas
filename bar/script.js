@@ -3,6 +3,7 @@ const URL_REGISTRAR = 'registrar_movimiento.php';
 const URL_REGISTRAR_FORMATO = 'registrar_venta_formato.php';
 
 document.addEventListener('DOMContentLoaded', cargarBebidas);
+setInterval(cargarBebidas, 5000);
 
 async function cargarBebidas() {
     try {
@@ -47,8 +48,8 @@ function crearTarjeta(bebida) {
     });
     } else {
         botonesHTML = `
-            <button class="btn-restar">-1</button>
-            <button class="btn-sumar">+1</button>
+            <button class="btn-restar">+1</button>
+            <button class="btn-corregir-unidad" data-id="${bebida.id}" data-nombre="${bebida.nombre}">↺</button>
         `;
     }
 
@@ -77,7 +78,13 @@ function crearTarjeta(bebida) {
     
     else {
         tarjeta.querySelector('.btn-restar').addEventListener('click', () => registrarMovimiento(bebida.id, 'SALIDA', tarjeta));
-        tarjeta.querySelector('.btn-sumar').addEventListener('click', () => registrarMovimiento(bebida.id, 'ENTRADA', tarjeta));
+        
+        tarjeta.querySelector('.btn-corregir-unidad').addEventListener('click', () => {
+            const confirmado = confirm(`¿Confirmas corregir 1 unidad de ${bebida.nombre}?`);
+            if (confirmado) {
+                corregirMovimientoUnidad(bebida.id, tarjeta);
+            }
+        });
     }
 
     return tarjeta;
@@ -127,6 +134,25 @@ async function corregirFormato(formatoId, tarjeta) {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: `formato_id=${formatoId}`
+        });
+        const datos = await respuesta.json();
+
+        if (datos.exito) {
+            tarjeta.querySelector('.stock-valor').textContent = datos.nuevo_stock;
+        } else {
+            alert(datos.mensaje);
+        }
+    } catch (error) {
+        alert('No se pudo conectar con el servidor');
+    }
+}
+
+async function corregirMovimientoUnidad(id, tarjeta) {
+    try {
+        const respuesta = await fetch('corregir_movimiento.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `id=${id}`
         });
         const datos = await respuesta.json();
 

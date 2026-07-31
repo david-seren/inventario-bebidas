@@ -1,0 +1,30 @@
+#form-merma {
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    gap: 1rem;
+}
+
+#form-merma> button , #form-reposicion> input, #form-reposicion> select {
+    padding: .4rem 0;
+}
+
+.enlace {
+    
+    background-color: #ccc;
+    border-radius: 14px;
+    border: solid 1px   #222;
+    max-width: 270px;
+    text-align: center;
+
+    padding: 1rem;
+    margin: 2.5rem auto 0;
+}
+
+.enlace a{
+    color: #111111;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+}
