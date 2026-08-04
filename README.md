@@ -32,6 +32,17 @@ Sistema de gestión de inventario de bebidas para bares y restaurantes, desarrol
 - **Precios congelados por movimiento**  ->  protegiendo los reportes históricos frente a futuros cambios de precio
 - **Auto-refresco**  ->  del panel de venta
 
+---------------- Módulo RESTAURANTE CON TPV — funcionalidades------------------
+
+- **Webhook de recepción de ventas** (`tpv/recibir_venta.php`), simulando la integración con un TPV real que avisa automáticamente al cerrar cada ticket
+- **Autenticación por clave API**, evitando que peticiones no autorizadas alteren el stock
+- **Soporte para bebidas por unidad y por formato** en el mismo ticket
+- **Protección contra tickets duplicados** (columna `ticket_id`), evitando doble descuento ante reintentos de red
+- **Bloqueo de fila (`FOR UPDATE`)** para evitar condiciones de carrera con ventas simultáneas
+- **Ignora automáticamente productos ajenos a bebidas** (comida), sin romper el resto del ticket
+- **Cancelación completa del ticket** si falta stock de cualquier producto, evitando descuentos parciales inconsistentes
+- **Simulador visual** (`tpv/index_tpv.html`) para probar el flujo completo sin necesidad de un TPV real
+
 ## Decisiones de arquitectura destacadas
 
 - **Historial inmutable:** `movimientos_stock` nunca se edita ni se borra; los errores se compensan con movimientos nuevos, etiquetados con una nota.
