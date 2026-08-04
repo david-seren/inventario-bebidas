@@ -1,0 +1,89 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+#lista-productos {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.producto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.producto:last-child {
+    border-bottom: none;
+}
+
+.nombre {
+    flex: 1;
+    font-weight: bold;
+}
+
+.precio {
+    color: #777;
+    margin: 0 10px;
+}
+
+.cantidad {
+    width: 60px;
+    padding: 5px;
+    text-align: center;
+}
+
+#resumen {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+#total {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #2e9e44;
+}
+
+#btn-cobrar {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    background-color: #2e9e44;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+#btn-cobrar:active {
+    background-color: #237535;
+}
+
+pre {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+}

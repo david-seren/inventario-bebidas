@@ -16,10 +16,10 @@ Sistema de gestión de inventario de bebidas para bares y restaurantes, desarrol
 - **Hito 1:** Diseño de base de datos 
 - **Hito 2:** Conexión PDO segura
 - **Hito 3:** Módulo BAR PEQUEÑO (registro manual)
+- **Hito 4:** Módulo RESTAURANTE CON TPV (webhook)
 
 //POR HACER 
 
-- Hito 4: Integración con TPV (webhook)
 - Hito 5: Dashboard y reportes analíticos
 
 -------------Módulo BAR PEQUEÑO — funcionalidades------------
@@ -31,6 +31,17 @@ Sistema de gestión de inventario de bebidas para bares y restaurantes, desarrol
 - **Corrección de errores**  ->  sin borrar el historial: cada corrección genera un movimiento compensatorio con nota explicativa, preservando la trazabilidad completa
 - **Precios congelados por movimiento**  ->  protegiendo los reportes históricos frente a futuros cambios de precio
 - **Auto-refresco**  ->  del panel de venta
+
+---------------- Módulo RESTAURANTE CON TPV — funcionalidades------------------
+
+- **Webhook de recepción de ventas** (`tpv/recibir_venta.php`), simulando la integración con un TPV real que avisa automáticamente al cerrar cada ticket
+- **Autenticación por clave API**, evitando que peticiones no autorizadas alteren el stock
+- **Soporte para bebidas por unidad y por formato** en el mismo ticket
+- **Protección contra tickets duplicados** (columna `ticket_id`), evitando doble descuento ante reintentos de red
+- **Bloqueo de fila (`FOR UPDATE`)** para evitar condiciones de carrera con ventas simultáneas
+- **Ignora automáticamente productos ajenos a bebidas** (comida), sin romper el resto del ticket
+- **Cancelación completa del ticket** si falta stock de cualquier producto, evitando descuentos parciales inconsistentes
+- **Simulador visual** (`tpv/index_tpv.html`) para probar el flujo completo sin necesidad de un TPV real
 
 ## Decisiones de arquitectura destacadas
 
@@ -48,5 +59,3 @@ Sistema de gestión de inventario de bebidas para bares y restaurantes, desarrol
 2. Importar `schema.sql` en MySQL
 3. Copiar `config_DATABASE/credenciales.example.php` como `credenciales.php` y ajustar los datos de conexión
 4. Acceder a `bar/index.html` vía `http://localhost/inventario-bebidas/bar/`
-
-

@@ -6,7 +6,7 @@ require_once __DIR__ . '/../config_DATABASE/conexion.php';
 
 try {
     // 1. Traemos todas las bebidas activas
-    $stmt = $pdo->query("SELECT id, nombre, stock_actual, unidad_medida FROM bebidas WHERE activo = 1 ORDER BY nombre");
+    $stmt = $pdo->query("SELECT id, nombre, stock_actual, unidad_medida, precio_venta FROM bebidas WHERE activo = 1 ORDER BY nombre");
     $bebidas = $stmt->fetchAll();
 
     // 2. Traemos todos los formatos de venta activos, de una sola vez

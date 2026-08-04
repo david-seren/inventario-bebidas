@@ -78,3 +78,8 @@ ADD COLUMN capacidad_total_ml INT NULL AFTER unidad_medida;
 
 UPDATE bebidas SET capacidad_total_ml = 30000 WHERE id = 7;
 UPDATE bebidas SET capacidad_total_ml = 750 WHERE id = 8;
+
+-- COLUMNA ID TIKET DEL TPV
+
+ALTER TABLE movimientos_stock
+ADD COLUMN ticket_id VARCHAR(50) NULL AFTER origen;

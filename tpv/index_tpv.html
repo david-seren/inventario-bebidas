@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador TPV</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style_tpv.css">
+</head>
+<body>
+
+    <h1>Simulador de TPV</h1>
+    <p>Selecciona cantidades y pulsa "Cobrar ticket" para simular el cierre de venta.</p>
+
+    <div id="lista-productos">
+        <!-- Los productos se cargan aquí dinámicamente -->
+    </div>
+
+    <div id="resumen">
+        <p>Total del ticket: <span id="total">0.00€</span></p>
+        <button id="btn-cobrar">Cobrar ticket</button>
+    </div>
+
+    <h3>Respuesta del sistema de inventario:</h3>
+    <pre id="resultado"></pre>
+
+    <script src="JS/script_tpv.js"></script>
+</body>
+</html>
