@@ -16,10 +16,10 @@ Sistema de gestión de inventario de bebidas para bares y restaurantes, desarrol
 - **Hito 1:** Diseño de base de datos 
 - **Hito 2:** Conexión PDO segura
 - **Hito 3:** Módulo BAR PEQUEÑO (registro manual)
+- **Hito 4:** Módulo RESTAURANTE CON TPV (webhook)
 
 //POR HACER 
 
-- Hito 4: Integración con TPV (webhook)
 - Hito 5: Dashboard y reportes analíticos
 
 -------------Módulo BAR PEQUEÑO — funcionalidades------------
